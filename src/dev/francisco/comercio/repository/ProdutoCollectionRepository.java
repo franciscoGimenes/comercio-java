@@ -1,5 +1,6 @@
 package dev.francisco.comercio.repository;
 
+import dev.francisco.comercio.model.Categoria;
 import dev.francisco.comercio.model.Produto;
 
 import javax.swing.*;
@@ -42,5 +43,11 @@ public class ProdutoCollectionRepository {
                 .filter(p -> p.getId().equals(id))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public static List<Produto> findByCategoria(Categoria categoria) {
+        return produtos.stream()
+                .filter(c -> c.getCategoria().equals(categoria))
+                .toList();
     }
 }
