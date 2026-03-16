@@ -7,10 +7,9 @@ import dev.francisco.comercio.repository.ProdutoCollectionRepository;
 import dev.francisco.comercio.view.CategoriaView;
 import dev.francisco.comercio.view.Opcao;
 import dev.francisco.comercio.view.OpcaoView;
+import dev.francisco.comercio.view.ProdutoView;
 
-import java.math.BigDecimal;
-
-public class Main {
+public class App {
     public static void main(String[] args) {
 
         Opcao opcao = null;
@@ -39,12 +38,17 @@ public class Main {
     }
 
     private static void cadastrarProduto() {
+        Produto produto = ProdutoView.form();
+        ProdutoCollectionRepository.save(produto);
+        ProdutoView.sucesso(produto);
     }
 
     private static void consultarProdutoPorCategoria() {
     }
 
     private static void alterarProduto() {
+        Produto produto = ProdutoView.select();
+        ProdutoView.update(produto);
     }
 
     private static void cadastrarCategoria() {
