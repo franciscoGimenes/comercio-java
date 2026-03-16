@@ -9,6 +9,9 @@ import dev.francisco.comercio.view.Opcao;
 import dev.francisco.comercio.view.OpcaoView;
 import dev.francisco.comercio.view.ProdutoView;
 
+import javax.swing.*;
+import java.util.List;
+
 public class App {
     public static void main(String[] args) {
 
@@ -34,7 +37,21 @@ public class App {
     }
 
     private static void consultarProdutoPorId() {
+        Long id = 0L;
+        do {
+            try {
+                id = Long.parseLong(JOptionPane.showInputDialog(null, "Digite o ID do produto:"));
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "ID inválido! Digite um número inteiro.");
+            }
+        } while (id <= 0);
 
+        Produto p = ProdutoCollectionRepository.findById(id);
+        if (p != null) {
+            ProdutoView.show(p);
+        } else {
+            JOptionPane.showMessageDialog(null, "Produto não encontrado!");
+        }
     }
 
     private static void cadastrarProduto() {
@@ -44,6 +61,12 @@ public class App {
     }
 
     private static void consultarProdutoPorCategoria() {
+        Categoria categoria = CategoriaView.select(null);
+        List<Produto> produtos = ProdutoCollectionRepository.findByCategoria(categoria);
+        if (produtos.size() == 0)
+            JOptionPane.showMessageDialog(null, "Nenhum produto encontrado para a categoria " + categoria.getNome() + "!");
+        produtos.forEach(System.out::println);
+        produtos.forEach(ProdutoView::show);
     }
 
     private static void alterarProduto() {
